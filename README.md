@@ -34,7 +34,7 @@ summarize(items); // { total, olderThanYear, oldestAddedAt, newestAddedAt, byYea
 
 It handles:
 - metadata lines above the header in older exports, and a BOM
-- translated headers and any column order (`Video-ID`, `ID de la vidéo`, …)
+- translated headers and any column order (`Video ID`, `Video-ID`, `ID de la vidéo`, `ID del video`, `ID do vídeo`)
 - quoted cells and duplicates
 - a plain list of YouTube links or IDs, one per line
 

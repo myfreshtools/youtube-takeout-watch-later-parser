@@ -1,6 +1,6 @@
 {
   "name": "youtube-takeout-watch-later-parser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Parse the YouTube Watch Later list from a Google Takeout export (Watch later-videos.csv) into JSON, CSV or Markdown. Zero dependencies, Node and browser.",
   "type": "module",
   "main": "src/index.js",
@@ -12,5 +12,6 @@
   "keywords": ["youtube", "watch-later", "google-takeout", "takeout", "csv", "parser", "youtube-export"],
   "homepage": "https://www.myfreshtools.com/youtube/export-watch-later?utm_source=github&utm_medium=npm&utm_campaign=watch-later-parser",
   "repository": { "type": "git", "url": "git+https://github.com/myfreshtools/youtube-takeout-watch-later-parser.git" },
+  "author": "MyFreshTools (https://www.myfreshtools.com)",
   "license": "MIT"
 }

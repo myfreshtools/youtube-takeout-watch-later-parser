@@ -2,7 +2,9 @@
 // Zero dependencies; runs in Node 18+ and in the browser.
 
 const ID = /^[A-Za-z0-9_-]{11}$/;
-const VIDEO_ID = /video[\s_-]*id/i;
+// "Video ID", "Video-ID", "VideoID", and ID-first languages:
+// "ID de la vidéo", "ID del video", "ID do vídeo", "ID video".
+const VIDEO_ID = /v[ií]d[eé]o[\s_-]*id|\bid\b[\p{L}\s]{0,10}v[ií]d[eé]o/iu;
 const DATE_HEADER = /creation|time|date|added|zeit|fecha|horodatage|data/i;
 
 export const WATCH_LATER_FILE = /watch.?later|regarder plus tard|später ansehen|ver más tarde|guarda più tardi|assistir mais tarde/i;

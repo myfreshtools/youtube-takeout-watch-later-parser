@@ -29,6 +29,20 @@ test("handles reordered, translated columns", () => {
   assert.equal(item.addedAt, "2023-05-05T00:00:00.000Z");
 });
 
+test("handles ID-first headers in French, Spanish, Portuguese and Italian", () => {
+  for (const h of ["ID de la vidéo", "ID del video", "ID do vídeo", "ID video"]) {
+    const text = `Horodatage de création de la vidéo,${h}\n2023-05-05T00:00:00Z,9bZkp7q19f0\n`;
+    const [item] = parseWatchLater(text);
+    assert.equal(item?.videoId, "9bZkp7q19f0", h);
+    assert.equal(item.addedAt, "2023-05-05T00:00:00.000Z", h);
+  }
+});
+
+test("a playlist metadata header isn't mistaken for the video header", () => {
+  const text = "Playlist ID,Channel ID,Title\nWL,UCxxxxxxxxxxxxxxxxxxxxxx,Watch later\n\nVideo ID,Playlist Video Creation Timestamp\ndQw4w9WgXcQ,2021-03-04T10:00:00Z\n";
+  assert.deepEqual(parseWatchLater(text).map((i) => i.videoId), ["dQw4w9WgXcQ"]);
+});
+
 test("reads a plain list of links", () => {
   const text = "https://youtu.be/dQw4w9WgXcQ\nhttps://www.youtube.com/watch?v=9bZkp7q19f0&t=3\n";
   assert.deepEqual(parseWatchLater(text).map((i) => i.videoId), ["dQw4w9WgXcQ", "9bZkp7q19f0"]);
