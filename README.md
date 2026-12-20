@@ -1,5 +1,7 @@
 # youtube-takeout-watch-later-parser
 
+Powered by **[MyFreshTools.com](https://www.myfreshtools.com/?utm_source=github&utm_medium=readme&utm_campaign=watch-later-parser)**
+
 Parse your **YouTube Watch Later** list from a **Google Takeout** export into JSON, CSV or Markdown. It has zero dependencies and runs in Node 18+ and in the browser.
 
 YouTube's API can't read Watch Later, so Takeout is the only way to get the list out. Takeout gives you `playlists/Watch later-videos.csv` with video IDs and dates only. This package turns that file into clean rows with links and thumbnails.
@@ -44,4 +46,4 @@ If you'd rather not build that yourself, **[MyFreshTools Watch Later Export](htt
 
 ## License
 
-MIT
+MIT · Powered by [MyFreshTools.com](https://www.myfreshtools.com/?utm_source=github&utm_medium=readme&utm_campaign=watch-later-parser)
